@@ -1,0 +1,436 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101820">
+<title>ENGRAVING HOME | Boutique automobile</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f5f7;
+  color: #20242a;
+}
+
+header {
+  background: #101820;
+  color: white;
+  padding: 18px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  color: #e8ad42;
+  letter-spacing: 1px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 15px;
+  font-size: 14px;
+}
+
+.hero {
+  background: linear-gradient(120deg, #101820, #293a49);
+  color: white;
+  text-align: center;
+  padding: 75px 20px;
+}
+
+.hero h1 {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: #ddd;
+  margin-bottom: 25px;
+}
+
+.btn {
+  display: inline-block;
+  background: #e8ad42;
+  color: #101820;
+  padding: 13px 22px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+}
+
+.section {
+  padding: 40px 5%;
+}
+
+.section h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 27px;
+}
+
+.search {
+  display: block;
+  width: 100%;
+  max-width: 450px;
+  padding: 13px;
+  margin: 0 auto 25px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+}
+
+.product {
+  background: white;
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px #00000012;
+}
+
+.product-image {
+  height: 155px;
+  background: #e8ebef;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 65px;
+}
+
+.product-info {
+  padding: 16px;
+}
+
+.product-info h3 {
+  margin-bottom: 10px;
+  font-size: 17px;
+}
+
+.price {
+  color: #b77c15;
+  font-weight: bold;
+  font-size: 19px;
+  margin-bottom: 13px;
+}
+
+.product button {
+  width: 100%;
+}
+
+.cart {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  max-width: 650px;
+  margin: auto;
+  box-shadow: 0 3px 12px #00000012;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.remove {
+  color: #c0392b;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.total {
+  font-size: 21px;
+  font-weight: bold;
+  margin: 20px 0;
+}
+
+.empty {
+  text-align: center;
+  color: #777;
+  padding: 15px;
+}
+
+.contact {
+  background: #101820;
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.contact p {
+  margin: 15px 0;
+  color: #ddd;
+}
+
+footer {
+  background: #080d12;
+  color: #aaa;
+  text-align: center;
+  padding: 18px;
+  font-size: 13px;
+}
+
+@media(max-width: 500px) {
+  .hero h1 { font-size: 27px; }
+  header { justify-content: center; }
+  nav { text-align: center; }
+  nav a { margin: 5px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ENGRAVING HOME</div>
+  <nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#boutique">Boutique</a>
+    <a href="#panier">Panier 🛒</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="accueil">
+  <h1>Bienvenue chez ENGRAVING HOME</h1>
+  <p>Votre destination pour les accessoires et équipements automobiles.</p>
+  <a href="#boutique" class="btn">Découvrir nos produits</a>
+</section>
+
+<section class="section" id="boutique">
+  <h2>Notre boutique</h2>
+
+  <input
+    class="search"
+    id="search"
+    type="text"
+    placeholder="Rechercher un produit..."
+    oninput="displayProducts()"
+  >
+
+  <div class="products" id="products"></div>
+</section>
+
+<section class="section" id="panier">
+  <h2>Mon panier 🛒</h2>
+
+  <div class="cart">
+    <div id="cart-items"></div>
+    <div class="total" id="total">Total : 0 FCFA</div>
+    <button class="btn" onclick="checkout()">
+      Commander sur WhatsApp
+    </button>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Contactez-nous</h2>
+  <p>Une question sur nos produits ? Nous sommes disponibles.</p>
+  <a class="btn" href="https://wa.me/2376XXXXXXXX">
+    Nous contacter sur WhatsApp
+  </a>
+</section>
+
+<footer>
+  © 2026 ENGRAVING HOME - Tous droits réservés.
+</footer>
+
+<script>
+
+// MODIFIE LES PRODUITS ET LES PRIX ICI
+
+const products = [
+  {
+    id: 1,
+    name: "Accessoires automobiles",
+    price: 15000,
+    icon: "🚘"
+  },
+  {
+    id: 2,
+    name: "Éclairage LED",
+    price: 12000,
+    icon: "💡"
+  },
+  {
+    id: 3,
+    name: "Housse de siège",
+    price: 25000,
+    icon: "🪑"
+  },
+  {
+    id: 4,
+    name: "Tapis automobile",
+    price: 18000,
+    icon: "🚗"
+  },
+  {
+    id: 5,
+    name: "Volant automobile",
+    price: 30000,
+    icon: "⭕"
+  },
+  {
+    id: 6,
+    name: "Accessoires moteur",
+    price: 20000,
+    icon: "⚙️"
+  }
+];
+
+let cart = [];
+
+function formatPrice(price) {
+  return price.toLocaleString("fr-FR") + " FCFA";
+}
+
+function displayProducts() {
+  const container = document.getElementById("products");
+  const search = document.getElementById("search")
+    .value.toLowerCase();
+
+  container.innerHTML = "";
+
+  const filtered = products.filter(p =>
+    p.name.toLowerCase().includes(search)
+  );
+
+  filtered.forEach(product => {
+    container.innerHTML += `
+      <div class="product">
+        <div class="product-image">${product.icon}</div>
+        <div class="product-info">
+          <h3>${product.name}</h3>
+          <div class="price">
+            ${formatPrice(product.price)}
+          </div>
+          <button class="btn"
+            onclick="addToCart(${product.id})">
+            Ajouter au panier
+          </button>
+        </div>
+      </div>
+    `;
+  });
+
+  if (filtered.length === 0) {
+    container.innerHTML = "<p>Aucun produit trouvé.</p>";
+  }
+}
+
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  const existing = cart.find(p => p.id === id);
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({...product, quantity: 1});
+  }
+
+  displayCart();
+  alert("Produit ajouté au panier !");
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(p => p.id !== id);
+  displayCart();
+}
+
+function displayCart() {
+  const container = document.getElementById("cart-items");
+  const totalElement = document.getElementById("total");
+
+  container.innerHTML = "";
+  let total = 0;
+
+  if (cart.length === 0) {
+    container.innerHTML =
+      '<p class="empty">Votre panier est vide.</p>';
+  }
+
+  cart.forEach(product => {
+    const subtotal = product.price * product.quantity;
+    total += subtotal;
+
+    container.innerHTML += `
+      <div class="cart-item">
+        <div>
+          <strong>${product.name}</strong><br>
+          ${product.quantity} x ${formatPrice(product.price)}
+        </div>
+        <div>
+          ${formatPrice(subtotal)}
+          <button class="remove"
+            onclick="removeFromCart(${product.id})">
+            ✖
+          </button>
+        </div>
+      </div>
+    `;
+  });
+
+  totalElement.textContent = "Total : " + formatPrice(total);
+}
+
+function checkout() {
+  if (cart.length === 0) {
+    alert("Votre panier est vide !");
+    return;
+  }
+
+  const phone = "2376XXXXXXXX";
+
+  let message = "Bonjour ENGRAVING HOME !%0A";
+  message += "Je souhaite commander :%0A%0A";
+
+  cart.forEach(product => {
+    message += "- " + product.name;
+    message += " x" + product.quantity;
+    message += " : " + formatPrice(product.price * product.quantity);
+    message += "%0A";
+  });
+
+  const total = cart.reduce(
+    (sum, p) => sum + p.price * p.quantity, 0
+  );
+
+  message += "%0ATotal : " + formatPrice(total);
+  message += "%0A%0AMerci de me confirmer ma commande.";
+
+  window.open(
+    "https://wa.me/" + phone + "?text=" + message,
+    "_blank"
+  );
+}
+
+displayProducts();
+displayCart();
+
+</script>
+
+</body>
+</html>
