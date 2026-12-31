@@ -255,7 +255,9 @@ footer {
 </section>
 
 <footer>
-  © 2026 ENGRAVING HOME - Tous droits réservés.
+  © 2026 ENGRAVING HOME -
+  <p>Based in the United States 🇺🇸</p>
+<p>Shipping Available</p>
 </footer>
 
 <script>
@@ -266,7 +268,7 @@ const products = [
   {
     id: 1,
     name: "Dashboard Panel",
-    price: $600.00,
+    price: 600.00,
     icon: "🛵"
   },
   {
@@ -304,7 +306,7 @@ const products = [
 let cart = [];
 
 function formatPrice(price) {
-  return price.toLocaleString("fr-FR") + " FCFA";
+  return price.toLocaleString("dolllar-DOLLAR") + " $ ";
 }
 
 function displayProducts() {
@@ -402,7 +404,7 @@ function checkout() {
     return;
   }
 
-  const phone = "2376XXXXXXXX";
+  const phone = "12137755489";
 
   let message = "Bonjour ENGRAVING HOME !%0A";
   message += "Je souhaite commander :%0A%0A";
